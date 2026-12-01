@@ -27,6 +27,7 @@ class ForsendelseBuilder {
     private var signeringUtloper: OffsetDateTime? = null
     private var signaturType: Forsendelse.SignaturType? = null
     private var taushetsbelagtPost: Boolean? = false
+    private var apningskvittering: Boolean? = false
 
     fun mottaker(mottaker: Adresse) = apply { this.mottaker = mottaker }
     fun tittel(tittel: String) = apply { this.tittel = tittel }
@@ -50,6 +51,7 @@ class ForsendelseBuilder {
     fun signeringUtloper(signeringUtloper: OffsetDateTime?) = apply { this.signeringUtloper = signeringUtloper }
     fun signaturType(signaturType: Forsendelse.SignaturType?) = apply { this.signaturType = signaturType }
     fun taushetsbelagtPost(taushetsbelagtPost: Boolean?) = apply { this.taushetsbelagtPost = taushetsbelagtPost }
+    fun apningskvittering(apningskvittering: Boolean?) = apply { this.apningskvittering = apningskvittering }
 
     fun build() = Forsendelse(
         mottaker = mottaker ?: throw IllegalArgumentException("Mottaker er ikke satt"),
@@ -73,6 +75,7 @@ class ForsendelseBuilder {
         svarPaForsendelseLink = svarPaForsendelseLink,
         signeringUtloper = signeringUtloper,
         signaturType = signaturType,
-        taushetsbelagtPost = taushetsbelagtPost
+        taushetsbelagtPost = taushetsbelagtPost,
+        aapningskvittering = apningskvittering
     )
 }
