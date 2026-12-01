@@ -61,6 +61,6 @@ class PersonForsendelseBuilder {
         eksternReferanse = eksternReferanse,
         korrelasjonsid = korrelasjonsid,
         kanSvareViaEdialog = kanSvareViaEdialog,
-        aapningskvittering = apningskvittering
+        apningskvittering = apningskvittering
     )
 }

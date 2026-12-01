@@ -76,6 +76,6 @@ class ForsendelseBuilder {
         signeringUtloper = signeringUtloper,
         signaturType = signaturType,
         taushetsbelagtPost = taushetsbelagtPost,
-        aapningskvittering = apningskvittering
+        apningskvittering = apningskvittering
     )
 }
