@@ -22,7 +22,7 @@ class PersonForsendelseBuilder {
     private var korrelasjonsid: String? = null
     private var kanSvareViaEdialog: Boolean? = false
     private var signering: PersonForsendelseSignering? = null
-    private var apningskvittering: Boolean? = false
+    private var dpiKonfigurasjon: PersonForsendelseDpiKonfigurasjon? = null
 
     fun mottaker(mottaker: Mottaker) = apply { this.mottaker = mottaker }
     fun tittel(tittel: String) = apply { this.tittel = tittel }
@@ -41,7 +41,12 @@ class PersonForsendelseBuilder {
     fun korrelasjonsid(korrelasjonsid: String?) = apply { this.korrelasjonsid = korrelasjonsid }
     fun kanSvareViaEdialog(kanSvareViaEdialog: Boolean?) = apply { this.kanSvareViaEdialog = kanSvareViaEdialog }
     fun signering(signering: PersonForsendelseSignering) = apply { this.signering = signering }
-    fun apningskvittering(apningskvittering: Boolean) = apply { this.apningskvittering = apningskvittering }
+    fun bestillApningskvittering(bestillApningskvittering: Boolean) = apply {
+        this.dpiKonfigurasjon = this.dpiKonfigurasjon?.copy(bestillApningskvittering = bestillApningskvittering)
+            ?: PersonForsendelseDpiKonfigurasjon(bestillApningskvittering = bestillApningskvittering)
+    }
+    fun dpiKonfigurasjon(dpiKonfigurasjon: PersonForsendelseDpiKonfigurasjon) = apply { this.dpiKonfigurasjon = dpiKonfigurasjon }
+
 
     fun build() = PersonForsendelse(
         mottaker = mottaker ?: throw IllegalArgumentException("Mottaker er ikke satt"),
@@ -61,6 +66,6 @@ class PersonForsendelseBuilder {
         eksternReferanse = eksternReferanse,
         korrelasjonsid = korrelasjonsid,
         kanSvareViaEdialog = kanSvareViaEdialog,
-        apningskvittering = apningskvittering
+        dpiKonfigurasjon = dpiKonfigurasjon
     )
 }
