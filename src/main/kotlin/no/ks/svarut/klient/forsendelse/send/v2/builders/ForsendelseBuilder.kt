@@ -1,6 +1,7 @@
 package no.ks.svarut.klient.forsendelse.send.v2.builders
 
 import no.ks.fiks.svarut.forsendelse.send.model.v2.*
+import no.ks.fiks.svarut.forsendelse.send.model.v3.PersonForsendelseDpiKonfigurasjon
 import java.time.OffsetDateTime
 import java.util.*
 
@@ -27,6 +28,7 @@ class ForsendelseBuilder {
     private var signeringUtloper: OffsetDateTime? = null
     private var signaturType: Forsendelse.SignaturType? = null
     private var taushetsbelagtPost: Boolean? = false
+    private var dpiKonfigurasjon: ForsendelseDpiKonfigurasjon? = null
 
     fun mottaker(mottaker: Adresse) = apply { this.mottaker = mottaker }
     fun tittel(tittel: String) = apply { this.tittel = tittel }
@@ -50,6 +52,11 @@ class ForsendelseBuilder {
     fun signeringUtloper(signeringUtloper: OffsetDateTime?) = apply { this.signeringUtloper = signeringUtloper }
     fun signaturType(signaturType: Forsendelse.SignaturType?) = apply { this.signaturType = signaturType }
     fun taushetsbelagtPost(taushetsbelagtPost: Boolean?) = apply { this.taushetsbelagtPost = taushetsbelagtPost }
+    fun bestillApningskvittering(bestillApningskvittering: Boolean?) = apply {
+        this.dpiKonfigurasjon = this.dpiKonfigurasjon?.copy(bestillApningskvittering = bestillApningskvittering)
+            ?: ForsendelseDpiKonfigurasjon(bestillApningskvittering = bestillApningskvittering)
+    }
+    fun dpiKonfigurasjon(dpiKonfigurasjon: ForsendelseDpiKonfigurasjon) = apply { this.dpiKonfigurasjon = dpiKonfigurasjon }
 
     fun build() = Forsendelse(
         mottaker = mottaker ?: throw IllegalArgumentException("Mottaker er ikke satt"),
@@ -73,6 +80,7 @@ class ForsendelseBuilder {
         svarPaForsendelseLink = svarPaForsendelseLink,
         signeringUtloper = signeringUtloper,
         signaturType = signaturType,
-        taushetsbelagtPost = taushetsbelagtPost
+        taushetsbelagtPost = taushetsbelagtPost,
+        dpiKonfigurasjon = dpiKonfigurasjon
     )
 }
