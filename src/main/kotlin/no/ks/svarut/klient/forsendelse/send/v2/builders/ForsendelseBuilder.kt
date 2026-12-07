@@ -52,10 +52,6 @@ class ForsendelseBuilder {
     fun signeringUtloper(signeringUtloper: OffsetDateTime?) = apply { this.signeringUtloper = signeringUtloper }
     fun signaturType(signaturType: Forsendelse.SignaturType?) = apply { this.signaturType = signaturType }
     fun taushetsbelagtPost(taushetsbelagtPost: Boolean?) = apply { this.taushetsbelagtPost = taushetsbelagtPost }
-    fun bestillApningskvittering(bestillApningskvittering: Boolean?) = apply {
-        this.dpiKonfigurasjon = this.dpiKonfigurasjon?.copy(bestillApningskvittering = bestillApningskvittering)
-            ?: ForsendelseDpiKonfigurasjon(bestillApningskvittering = bestillApningskvittering)
-    }
     fun dpiKonfigurasjon(dpiKonfigurasjon: ForsendelseDpiKonfigurasjon) = apply { this.dpiKonfigurasjon = dpiKonfigurasjon }
 
     fun build() = Forsendelse(

@@ -41,10 +41,6 @@ class PersonForsendelseBuilder {
     fun korrelasjonsid(korrelasjonsid: String?) = apply { this.korrelasjonsid = korrelasjonsid }
     fun kanSvareViaEdialog(kanSvareViaEdialog: Boolean?) = apply { this.kanSvareViaEdialog = kanSvareViaEdialog }
     fun signering(signering: PersonForsendelseSignering) = apply { this.signering = signering }
-    fun bestillApningskvittering(bestillApningskvittering: Boolean) = apply {
-        this.dpiKonfigurasjon = this.dpiKonfigurasjon?.copy(bestillApningskvittering = bestillApningskvittering)
-            ?: PersonForsendelseDpiKonfigurasjon(bestillApningskvittering = bestillApningskvittering)
-    }
     fun dpiKonfigurasjon(dpiKonfigurasjon: PersonForsendelseDpiKonfigurasjon) = apply { this.dpiKonfigurasjon = dpiKonfigurasjon }
 
 
@@ -66,6 +62,6 @@ class PersonForsendelseBuilder {
         eksternReferanse = eksternReferanse,
         korrelasjonsid = korrelasjonsid,
         kanSvareViaEdialog = kanSvareViaEdialog,
-        dpiKonfigurasjon = dpiKonfigurasjon
+        dpiKonfigurasjon = dpiKonfigurasjon,
     )
 }

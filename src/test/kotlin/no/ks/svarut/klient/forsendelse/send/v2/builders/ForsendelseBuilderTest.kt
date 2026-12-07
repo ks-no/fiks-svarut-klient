@@ -134,7 +134,7 @@ class ForsendelseBuilderTest : StringSpec({
         ForsendelseBuilder()
             .mottaker(buildRandomAdresse())
             .tittel(UUID.randomUUID().toString())
-            .bestillApningskvittering(null)
+            .dpiKonfigurasjon(ForsendelseDpiKonfigurasjon(bestillApningskvittering = null))
             .build()
             .dpiKonfigurasjon!!.bestillApningskvittering should beNull()
     }
