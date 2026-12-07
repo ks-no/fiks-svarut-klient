@@ -7,6 +7,7 @@ import io.kotest.matchers.nulls.beNull
 import io.kotest.matchers.should
 import io.kotest.matchers.shouldBe
 import no.ks.fiks.svarut.forsendelse.send.model.v2.Forsendelse
+import no.ks.fiks.svarut.forsendelse.send.model.v2.ForsendelseDpiKonfigurasjon
 import java.time.OffsetDateTime
 import java.util.*
 
@@ -48,6 +49,7 @@ class ForsendelseBuilderTest : StringSpec({
                 it.svarSendesTil should beNull()
                 it.taushetsbelagtPost shouldBe false
                 it.utskriftskonfigurasjon should beNull()
+                it.dpiKonfigurasjon should beNull()
             }
     }
 
@@ -74,6 +76,7 @@ class ForsendelseBuilderTest : StringSpec({
         val svarPaForsendelseLink = Random().nextBoolean()
         val taushetsbelagtPost = Random().nextBoolean()
         val utskriftskonfigurasjon = buildRandomUtskriftskonfigurasjon()
+        val bestillApningskvittering = Random().nextBoolean()
 
         ForsendelseBuilder()
             .mottaker(mottaker)
@@ -98,6 +101,7 @@ class ForsendelseBuilderTest : StringSpec({
             .svarPaForsendelseLink(svarPaForsendelseLink)
             .taushetsbelagtPost(taushetsbelagtPost)
             .utskriftskonfigurasjon(utskriftskonfigurasjon)
+            .dpiKonfigurasjon(ForsendelseDpiKonfigurasjon(bestillApningskvittering = bestillApningskvittering))
             .build()
             .asClue {
                 it.mottaker shouldBe mottaker
@@ -122,8 +126,17 @@ class ForsendelseBuilderTest : StringSpec({
                 it.svarPaForsendelseLink shouldBe svarPaForsendelseLink
                 it.taushetsbelagtPost shouldBe taushetsbelagtPost
                 it.utskriftskonfigurasjon shouldBe utskriftskonfigurasjon
+                it.dpiKonfigurasjon?.bestillApningskvittering shouldBe bestillApningskvittering
             }
     }
 
+    "Apningskvittering kan settes til null" {
+        ForsendelseBuilder()
+            .mottaker(buildRandomAdresse())
+            .tittel(UUID.randomUUID().toString())
+            .dpiKonfigurasjon(ForsendelseDpiKonfigurasjon(bestillApningskvittering = null))
+            .build()
+            .dpiKonfigurasjon!!.bestillApningskvittering should beNull()
+    }
 
 })
