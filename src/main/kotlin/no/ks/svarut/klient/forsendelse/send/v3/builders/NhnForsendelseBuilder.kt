@@ -5,6 +5,7 @@ import java.util.*
 
 class NhnForsendelseBuilder {
     private var tittel: String? = null
+    private var ikkeSensitivTittel: String? = null
     private var eksponertFor: Set<String>? = null
     private var avgivendeSystem: String? = null
     private var avgivendeSystemAktor: String? = null
@@ -45,8 +46,11 @@ class NhnForsendelseBuilder {
     fun mottakerType(mottakerType: String?) =
         apply { this.mottakertype = mottakerType?.let { NhnForsendelse.Mottakertype.valueOf(it) } }
 
+    fun ikkeSensitivTittel(ikkeSensitivTittel: String) = apply { this.ikkeSensitivTittel = ikkeSensitivTittel }
+
     fun build() = NhnForsendelse(
         tittel = tittel ?: throw IllegalArgumentException("Tittel er ikke satt"),
+        ikkeSensitivTittel = ikkeSensitivTittel ?: throw IllegalArgumentException("ikkeSensitivTittel er ikke satt"),
         eksponertFor = eksponertFor,
         avgivendeSystem = avgivendeSystem,
         avgivendeSystemAktor = avgivendeSystemAktor,
